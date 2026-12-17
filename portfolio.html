@@ -1,0 +1,1776 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Rishika's personal portfolio - Aspiring Software Developer and AI & ML Student.">
+<title>Rishika | Personal Portfolio</title>
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+/* =========================
+   1. GLOBAL SETTINGS
+========================= */
+
+:root {
+    --bg: #080d18;
+    --bg-secondary: #0d1423;
+    --card: rgba(20, 30, 49, 0.75);
+    --text: #edf2fa;
+    --muted: #98a6bb;
+    --accent: #75a9ff;
+    --accent2: #b7caff;
+    --border: rgba(153, 180, 220, 0.16);
+    --shadow: 0 15px 45px rgba(0,0,0,0.2);
+}
+
+body.light {
+    --bg: #f3f6fc;
+    --bg-secondary: #e9eef7;
+    --card: rgba(255,255,255,0.85);
+    --text: #142033;
+    --muted: #65738a;
+    --accent: #245fc0;
+    --accent2: #5989dc;
+    --border: rgba(20,40,80,0.13);
+    --shadow: 0 15px 45px rgba(30,50,90,0.09);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.7;
+    overflow-x: hidden;
+    transition: background .3s, color .3s;
+}
+
+h1,h2,h3,h4 {
+    font-family: 'Space Grotesk', sans-serif;
+    line-height: 1.2;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,input,textarea {
+    font: inherit;
+}
+
+.container {
+    width: min(1120px, 90%);
+    margin: auto;
+}
+
+section {
+    padding: 100px 0;
+    scroll-margin-top: 75px;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.section-heading .small-title {
+    color: var(--accent);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-weight: 700;
+}
+
+.section-heading h2 {
+    font-size: clamp(30px, 5vw, 43px);
+    margin: 12px 0;
+}
+
+.section-heading p {
+    color: var(--muted);
+    max-width: 550px;
+    margin: auto;
+}
+
+.highlight {
+    color: var(--accent);
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 13px 23px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    font-weight: 600;
+    transition: .3s;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: #07101f;
+    border-color: var(--accent);
+}
+
+.btn-secondary {
+    color: var(--text);
+    background: transparent;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(80,140,255,.17);
+}
+
+/* =========================
+   2. NAVIGATION BAR
+========================= */
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(8,13,24,.85);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+}
+
+body.light header {
+    background: rgba(243,246,252,.88);
+}
+
+.navbar {
+    height: 75px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+    align-items: center;
+}
+
+.nav-links a {
+    color: var(--muted);
+    font-size: 14px;
+    transition: .3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--accent);
+}
+
+.nav-actions {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+}
+
+.icon-btn {
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    font-size: 19px;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.menu-toggle {
+    display: none;
+}
+
+/* =========================
+   3. HERO SECTION
+========================= */
+
+#home {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-top: 130px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-glow {
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    border-radius: 50%;
+    background: rgba(53,110,220,.15);
+    filter: blur(110px);
+    right: -100px;
+    top: 15%;
+    pointer-events: none;
+}
+
+.hero-glow.two {
+    width: 300px;
+    height: 300px;
+    background: rgba(135,165,255,.09);
+    left: -100px;
+    top: 60%;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 760px;
+}
+
+.hero-tag {
+    display: inline-block;
+    color: var(--accent);
+    border: 1px solid var(--border);
+    background: var(--card);
+    padding: 8px 16px;
+    border-radius: 30px;
+    font-size: 13px;
+    margin-bottom: 28px;
+}
+
+.hero-content h1 {
+    font-size: clamp(48px, 8vw, 83px);
+    letter-spacing: -4px;
+    margin-bottom: 18px;
+}
+
+.hero-subtitle {
+    font-size: clamp(18px, 3vw, 25px);
+    color: var(--muted);
+    margin-bottom: 20px;
+    min-height: 40px;
+}
+
+#typing {
+    color: var(--accent);
+}
+
+.hero-description {
+    max-width: 600px;
+    color: var(--muted);
+    font-size: 16px;
+    margin-bottom: 32px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.hero-bottom {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    margin-top: 65px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.hero-bottom i {
+    color: var(--accent);
+    margin-right: 7px;
+}
+
+/* =========================
+   4. ABOUT SECTION
+========================= */
+
+#about {
+    background: var(--bg-secondary);
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.about-text h3 {
+    font-size: 27px;
+    margin-bottom: 20px;
+}
+
+.about-text p {
+    color: var(--muted);
+    margin-bottom: 16px;
+}
+
+.about-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 28px;
+}
+
+.detail-item {
+    border: 1px solid var(--border);
+    padding: 16px;
+    border-radius: 9px;
+    background: var(--card);
+}
+
+.detail-item i {
+    color: var(--accent);
+    margin-right: 8px;
+}
+
+.detail-item small {
+    display: block;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.about-card {
+    background: linear-gradient(145deg, var(--card), var(--bg-secondary));
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 40px;
+    box-shadow: var(--shadow);
+    text-align: center;
+}
+
+.about-symbol {
+    width: 100px;
+    height: 100px;
+    border: 1px solid var(--accent);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 40px;
+    color: var(--accent);
+    margin: 0 auto 25px;
+    box-shadow: 0 0 35px rgba(100,150,255,.13);
+}
+
+.about-card h3 {
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.about-card p {
+    color: var(--muted);
+}
+
+.about-stat {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.about-stat div {
+    padding: 17px;
+    background: var(--bg-secondary);
+    border-radius: 9px;
+}
+
+.about-stat h3 {
+    color: var(--accent);
+    font-size: 26px;
+}
+
+/* =========================
+   5. SKILLS SECTION
+========================= */
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 20px;
+}
+
+.skill-card {
+    padding: 27px 20px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    border-radius: 12px;
+    transition: .35s;
+}
+
+.skill-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--accent);
+    box-shadow: var(--shadow);
+}
+
+.skill-card i {
+    font-size: 30px;
+    color: var(--accent);
+    margin-bottom: 20px;
+}
+
+.skill-card h3 {
+    font-size: 17px;
+    margin-bottom: 14px;
+}
+
+.skill-bar {
+    width: 100%;
+    height: 5px;
+    background: var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.skill-progress {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg,var(--accent),var(--accent2));
+    border-radius: 20px;
+    transition: width 1.5s ease;
+}
+
+.skill-card small {
+    display: block;
+    text-align: right;
+    color: var(--muted);
+    margin-top: 9px;
+}
+
+/* =========================
+   6. PROJECTS SECTION
+========================= */
+
+#projects {
+    background: var(--bg-secondary);
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 22px;
+}
+
+.project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    overflow: hidden;
+    transition: .35s;
+}
+
+.project-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--accent);
+    box-shadow: var(--shadow);
+}
+
+.project-top {
+    height: 170px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(140deg,#101c34,#1e3c68);
+    font-size: 48px;
+    color: #a9c7ff;
+}
+
+.project-info {
+    padding: 25px;
+}
+
+.project-info h3 {
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.project-info p {
+    font-size: 14px;
+    color: var(--muted);
+    min-height: 72px;
+}
+
+.tech-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 20px 0;
+}
+
+.tech-tags span {
+    font-size: 11px;
+    padding: 5px 10px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    color: var(--accent);
+}
+
+.project-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent);
+}
+
+.project-link:hover {
+    gap: 13px;
+}
+
+/* =========================
+   7. EDUCATION SECTION
+========================= */
+
+.timeline {
+    max-width: 750px;
+    margin: auto;
+    position: relative;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 12px;
+    top: 8px;
+    height: calc(100% - 16px);
+    width: 2px;
+    background: var(--border);
+}
+
+.timeline-item {
+    position: relative;
+    padding-left: 50px;
+    margin-bottom: 35px;
+}
+
+.timeline-dot {
+    position: absolute;
+    left: 4px;
+    top: 8px;
+    width: 18px;
+    height: 18px;
+    background: var(--accent);
+    border-radius: 50%;
+    border: 4px solid var(--bg);
+    box-shadow: 0 0 15px rgba(100,160,255,.5);
+}
+
+.timeline-content {
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--card);
+}
+
+.timeline-content .year {
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.timeline-content h3 {
+    margin: 10px 0;
+    font-size: 21px;
+}
+
+.timeline-content p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* =========================
+   8. CONTACT SECTION
+========================= */
+
+#contact {
+    background: var(--bg-secondary);
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+    gap: 50px;
+}
+
+.contact-info h3 {
+    font-size: 27px;
+    margin-bottom: 18px;
+}
+
+.contact-info p {
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.contact-item i {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    color: var(--accent);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+}
+
+.social-links {
+    display: flex;
+    gap: 13px;
+    margin-top: 30px;
+}
+
+.social-links a {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    transition: .3s;
+}
+
+.social-links a:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    transform: translateY(-4px);
+}
+
+.contact-form {
+    padding: 30px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+}
+
+.form-group {
+    margin-bottom: 19px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    padding: 13px 15px;
+    color: var(--text);
+    border-radius: 7px;
+    outline: none;
+    resize: vertical;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: var(--accent);
+}
+
+.form-group textarea {
+    min-height: 130px;
+}
+
+#form-status {
+    color: var(--accent);
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+/* =========================
+   9. FOOTER
+========================= */
+
+footer {
+    padding: 27px 0;
+    border-top: 1px solid var(--border);
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.footer-content p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.back-top {
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--accent);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.back-top:hover {
+    background: var(--accent);
+    color: #07101f;
+}
+
+/* =========================
+   10. SCROLL ANIMATION
+========================= */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =========================
+   11. RESPONSIVE DESIGN
+========================= */
+
+@media(max-width:950px) {
+    .skills-grid {
+        grid-template-columns: repeat(3,1fr);
+    }
+
+    .projects-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .about-grid {
+        gap: 30px;
+    }
+}
+
+@media(max-width:768px) {
+    section {
+        padding: 75px 0;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        background: var(--bg-secondary);
+        border-bottom: 1px solid var(--border);
+        display: none;
+        flex-direction: column;
+        gap: 0;
+        padding: 15px 5%;
+        align-items: stretch;
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .nav-links li a {
+        display: block;
+        padding: 12px;
+    }
+
+    .about-grid,
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-card {
+        max-width: 500px;
+        margin: auto;
+        width: 100%;
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .hero-content h1 {
+        letter-spacing: -2px;
+    }
+
+    .hero-bottom {
+        flex-wrap: wrap;
+        margin-top: 45px;
+    }
+}
+
+@media(max-width:500px) {
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .skills-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .skill-card {
+        padding: 20px 13px;
+    }
+
+    .about-details {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+    }
+
+    .contact-form {
+        padding: 20px;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *,*::before,*::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     NAVIGATION
+========================= -->
+
+<header>
+    <nav class="navbar container">
+
+        <a href="#home" class="logo">RISHIKA<span>.</span></a>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home" class="active">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <div class="nav-actions">
+            <button class="icon-btn" id="themeToggle" aria-label="Toggle theme">
+                <i class="fas fa-moon"></i>
+            </button>
+
+            <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+    </nav>
+</header>
+
+<!-- =========================
+     HERO SECTION
+========================= -->
+
+<section id="home">
+
+    <div class="hero-glow"></div>
+    <div class="hero-glow two"></div>
+
+    <div class="container">
+
+        <div class="hero-content reveal">
+
+            <span class="hero-tag">
+                <i class="fas fa-circle" style="font-size:7px"></i>
+                &nbsp; WELCOME TO MY PORTFOLIO
+            </span>
+
+            <h1>Hi, I'm <span class="highlight">Rishika.</span></h1>
+
+            <div class="hero-subtitle">
+                <span id="typing"></span><span class="highlight">|</span>
+            </div>
+
+            <p class="hero-description">
+                I'm a Computer Science student specializing in Artificial
+                Intelligence and Machine Learning. I enjoy exploring
+                technology, building creative projects and continuously
+                improving my programming skills.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#projects" class="btn btn-primary">
+                    Explore My Work <i class="fas fa-arrow-right"></i>
+                </a>
+
+                <a href="#contact" class="btn btn-secondary">
+                    Contact Me <i class="far fa-envelope"></i>
+                </a>
+            </div>
+
+            <div class="hero-bottom">
+                <span><i class="fas fa-code"></i> Learning & Building</span>
+                <span><i class="fas fa-brain"></i> AI & ML Enthusiast</span>
+                <span><i class="fas fa-laptop-code"></i> Future Developer</span>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- =========================
+     ABOUT SECTION
+========================= -->
+
+<section id="about">
+
+    <div class="container">
+
+        <div class="section-heading reveal">
+            <span class="small-title">Get to know me</span>
+            <h2>About <span class="highlight">Me</span></h2>
+            <p>A little introduction about my journey, interests and ambitions.</p>
+        </div>
+
+        <div class="about-grid">
+
+            <div class="about-text reveal">
+
+                <h3>Driven by curiosity. <span class="highlight">Inspired by technology.</span></h3>
+
+                <p>
+                    Hello! I'm Rishika, a B.Tech student pursuing Computer
+                    Science and Engineering with a specialization in
+                    Artificial Intelligence and Machine Learning.
+                </p>
+
+                <p>
+                    I'm passionate about understanding how technology works
+                    and transforming ideas into useful digital experiences.
+                    My interests include web development, programming,
+                    artificial intelligence and problem-solving.
+                </p>
+
+                <p>
+                    I'm currently strengthening my technical foundation,
+                    exploring new technologies and working on projects
+                    that help me grow as an aspiring software developer.
+                </p>
+
+                <div class="about-details">
+
+                    <div class="detail-item">
+                        <i class="fas fa-graduation-cap"></i>
+                        Education
+                        <small>B.Tech Student</small>
+                    </div>
+
+                    <div class="detail-item">
+                        <i class="fas fa-microchip"></i>
+                        Specialization
+                        <small>AI & Machine Learning</small>
+                    </div>
+
+                    <div class="detail-item">
+                        <i class="fas fa-code"></i>
+                        Interests
+                        <small>Web & Software Development</small>
+                    </div>
+
+                    <div class="detail-item">
+                        <i class="fas fa-bullseye"></i>
+                        Career Goal
+                        <small>Software Developer</small>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="about-card reveal">
+
+                <div class="about-symbol">
+                    <i class="fas fa-laptop-code"></i>
+                </div>
+
+                <h3>Rishika</h3>
+
+                <p>B.Tech Computer Science Student</p>
+                <p>Artificial Intelligence & Machine Learning</p>
+
+                <div class="about-stat">
+
+                    <div>
+                        <h3>AI</h3>
+                        <small>Specialization</small>
+                    </div>
+
+                    <div>
+                        <h3>CS</h3>
+                        <small>Background</small>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- =========================
+     SKILLS SECTION
+========================= -->
+
+<section id="skills">
+
+    <div class="container">
+
+        <div class="section-heading reveal">
+            <span class="small-title">My technical toolkit</span>
+            <h2>Technical <span class="highlight">Skills</span></h2>
+            <p>Technologies I'm learning and using to build my development skills.</p>
+        </div>
+
+        <div class="skills-grid">
+
+            <!-- Edit skill names and percentages as you improve -->
+
+            <div class="skill-card reveal">
+                <i class="fab fa-html5"></i>
+                <h3>HTML5</h3>
+                <div class="skill-bar">
+                    <div class="skill-progress" data-width="75%"></div>
+                </div>
+                <small>75%</small>
+            </div>
+
+            <div class="skill-card reveal">
+                <i class="fab fa-css3-alt"></i>
+                <h3>CSS3</h3>
+                <div class="skill-bar">
+                    <div class="skill-progress" data-width="65%"></div>
+                </div>
+                <small>65%</small>
+            </div>
+
+            <div class="skill-card reveal">
+                <i class="fab fa-js"></i>
+                <h3>JavaScript</h3>
+                <div class="skill-bar">
+                    <div class="skill-progress" data-width="50%"></div>
+                </div>
+                <small>50%</small>
+            </div>
+
+            <div class="skill-card reveal">
+                <i class="fab fa-python"></i>
+                <h3>Python</h3>
+                <div class="skill-bar">
+                    <div class="skill-progress" data-width="55%"></div>
+                </div>
+                <small>55%</small>
+            </div>
+
+            <div class="skill-card reveal">
+                <i class="fab fa-java"></i>
+                <h3>Java</h3>
+                <div class="skill-bar">
+                    <div class="skill-progress" data-width="50%"></div>
+                </div>
+                <small>50%</small>
+            </div>
+
+            <div class="skill-card reveal">
+                <i class="fab fa-git-alt"></i>
+                <h3>Git</h3>
+                <div class="skill-bar">
+                    <div class="skill-progress" data-width="45%"></div>
+                </div>
+                <small>45%</small>
+            </div>
+
+            <div class="skill-card reveal">
+                <i class="fab fa-github"></i>
+                <h3>GitHub</h3>
+                <div class="skill-bar">
+                    <div class="skill-progress" data-width="60%"></div>
+                </div>
+                <small>60%</small>
+            </div>
+
+            <div class="skill-card reveal">
+                <i class="fas fa-brain"></i>
+                <h3>AI & ML</h3>
+                <div class="skill-bar">
+                    <div class="skill-progress" data-width="40%"></div>
+                </div>
+                <small>40%</small>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- =========================
+     PROJECTS SECTION
+========================= -->
+
+<section id="projects">
+
+    <div class="container">
+
+        <div class="section-heading reveal">
+            <span class="small-title">What I've been working on</span>
+            <h2>Featured <span class="highlight">Projects</span></h2>
+            <p>A selection of projects that showcase my learning and creativity.</p>
+        </div>
+
+        <div class="projects-grid">
+
+            <div class="project-card reveal">
+
+                <div class="project-top">
+                    <i class="fas fa-circle-question"></i>
+                </div>
+
+                <div class="project-info">
+
+                    <h3>Quiz Website</h3>
+
+                    <p>
+                        An interactive quiz platform with multiple-choice
+                        questions, score tracking and a clean user interface.
+                    </p>
+
+                    <div class="tech-tags">
+                        <span>HTML</span>
+                        <span>CSS</span>
+                        <span>JavaScript</span>
+                    </div>
+
+                    <a href="https://github.com/pandraladharmakovid-cyber"
+                       target="_blank" rel="noopener noreferrer"
+                       class="project-link">
+                        <i class="fab fa-github"></i> GitHub
+                        <i class="fas fa-arrow-up-right-from-square"></i>
+                    </a>
+
+                </div>
+            </div>
+
+            <div class="project-card reveal">
+
+                <div class="project-top">
+                    <i class="fas fa-window-maximize"></i>
+                </div>
+
+                <div class="project-info">
+
+                    <h3>Personal Portfolio</h3>
+
+                    <p>
+                        A responsive personal portfolio website to present
+                        my skills, education, projects and professional journey.
+                    </p>
+
+                    <div class="tech-tags">
+                        <span>HTML</span>
+                        <span>CSS</span>
+                        <span>JavaScript</span>
+                    </div>
+
+                    <a href="https://github.com/pandraladharmakovid-cyber"
+                       target="_blank" rel="noopener noreferrer"
+                       class="project-link">
+                        <i class="fab fa-github"></i> GitHub
+                        <i class="fas fa-arrow-up-right-from-square"></i>
+                    </a>
+
+                </div>
+            </div>
+
+            <div class="project-card reveal">
+
+                <div class="project-top">
+                    <i class="fas fa-robot"></i>
+                </div>
+
+                <div class="project-info">
+
+                    <h3>AI-Based Projects</h3>
+
+                    <p>
+                        Exploring intelligent applications using artificial
+                        intelligence and machine learning concepts.
+                    </p>
+
+                    <div class="tech-tags">
+                        <span>Python</span>
+                        <span>AI</span>
+                        <span>Machine Learning</span>
+                    </div>
+
+                    <a href="https://github.com/pandraladharmakovid-cyber"
+                       target="_blank" rel="noopener noreferrer"
+                       class="project-link">
+                        <i class="fab fa-github"></i> GitHub
+                        <i class="fas fa-arrow-up-right-from-square"></i>
+                    </a>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- =========================
+     EDUCATION SECTION
+========================= -->
+
+<section id="education">
+
+    <div class="container">
+
+        <div class="section-heading reveal">
+            <span class="small-title">My academic journey</span>
+            <h2>My <span class="highlight">Education</span></h2>
+            <p>Building a strong foundation for my future in technology.</p>
+        </div>
+
+        <div class="timeline">
+
+            <div class="timeline-item reveal">
+
+                <div class="timeline-dot"></div>
+
+                <div class="timeline-content">
+                    <span class="year">2025 – Present</span>
+
+                    <h3>B.Tech – Computer Science & Engineering</h3>
+
+                    <p>
+                        Specialization: Artificial Intelligence & Machine Learning
+                    </p>
+
+                    <p>
+                        Currently pursuing undergraduate studies and developing
+                        technical knowledge in programming, computer science
+                        and intelligent systems.
+                    </p>
+                </div>
+            </div>
+
+            <div class="timeline-item reveal">
+
+                <div class="timeline-dot"></div>
+
+                <div class="timeline-content">
+                    <span class="year">Previous Education</span>
+
+                    <h3>Intermediate / Higher Secondary</h3>
+
+                    <p>
+                        Institution: [Add your college name]
+                    </p>
+
+                    <p>
+                        Course: [Add your group and passing year]
+                    </p>
+                </div>
+            </div>
+
+            <div class="timeline-item reveal">
+
+                <div class="timeline-dot"></div>
+
+                <div class="timeline-content">
+                    <span class="year">Previous Education</span>
+
+                    <h3>Secondary School Education</h3>
+
+                    <p>
+                        Institution: [Add your school name]
+                    </p>
+
+                    <p>
+                        Year of Completion: [Add passing year]
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- =========================
+     CONTACT SECTION
+========================= -->
+
+<section id="contact">
+
+    <div class="container">
+
+        <div class="section-heading reveal">
+            <span class="small-title">Let's connect</span>
+            <h2>Get In <span class="highlight">Touch</span></h2>
+            <p>Have an idea, opportunity or just want to connect? Send me a message.</p>
+        </div>
+
+        <div class="contact-grid">
+
+            <div class="contact-info reveal">
+
+                <h3>Let's build something meaningful.</h3>
+
+                <p>
+                    I'm always interested in learning, collaborating
+                    and connecting with people who share an interest in technology.
+                </p>
+
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <strong>Email</strong>
+                        <p>Add your email address</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <strong>Location</strong>
+                        <p>India</p>
+                    </div>
+                </div>
+
+                <div class="social-links">
+
+                    <a href="https://github.com/pandraladharmakovid-cyber"
+                       target="_blank" rel="noopener noreferrer"
+                       aria-label="GitHub">
+                        <i class="fab fa-github"></i>
+                    </a>
+
+                    <a href="https://www.instagram.com/rishikarishi567"
+                       target="_blank" rel="noopener noreferrer"
+                       aria-label="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+
+                    <!-- Add your LinkedIn URL when available -->
+                    <a href="https://www.linkedin.com/"
+                       target="_blank" rel="noopener noreferrer"
+                       aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+
+                </div>
+            </div>
+
+            <form class="contact-form reveal" id="contactForm">
+
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name" placeholder="Enter your name" required minlength="2">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Your Message</label>
+                    <textarea id="message" placeholder="Write your message here..." required minlength="10"></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Send Message <i class="fas fa-paper-plane"></i>
+                </button>
+
+                <p id="form-status" role="status" aria-live="polite"></p>
+
+            </form>
+
+        </div>
+    </div>
+</section>
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+    <div class="container footer-content">
+
+        <p>© <span id="year"></span> Rishika. All Rights Reserved.</p>
+
+        <p>Designed & Developed with <span class="highlight">Passion.</span></p>
+
+        <button class="back-top" id="backTop" aria-label="Back to top">
+            <i class="fas fa-arrow-up"></i>
+        </button>
+
+    </div>
+</footer>
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+
+<script>
+
+// 1. MOBILE NAVIGATION
+
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+menuToggle.addEventListener("click", () => {
+
+    navLinks.classList.toggle("open");
+
+    const isOpen = navLinks.classList.contains("open");
+
+    menuToggle.setAttribute("aria-expanded", isOpen);
+
+    menuToggle.innerHTML = isOpen
+        ? '<i class="fas fa-times"></i>'
+        : '<i class="fas fa-bars"></i>';
+});
+
+// Close menu after clicking a navigation link
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+
+    link.addEventListener("click", () => {
+
+        navLinks.classList.remove("open");
+
+        menuToggle.setAttribute("aria-expanded", "false");
+
+        menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+
+    });
+
+});
+
+
+// 2. DARK / LIGHT MODE
+
+const themeToggle = document.getElementById("themeToggle");
+
+const savedTheme = localStorage.getItem("portfolio-theme");
+
+if (savedTheme === "light") {
+    document.body.classList.add("light");
+}
+
+function updateThemeIcon() {
+
+    themeToggle.innerHTML = document.body.classList.contains("light")
+        ? '<i class="fas fa-sun"></i>'
+        : '<i class="fas fa-moon"></i>';
+
+}
+
+updateThemeIcon();
+
+themeToggle.addEventListener("click", () => {
+
+    document.body.classList.toggle("light");
+
+    const theme = document.body.classList.contains("light")
+        ? "light"
+        : "dark";
+
+    localStorage.setItem("portfolio-theme", theme);
+
+    updateThemeIcon();
+
+});
+
+
+// 3. TYPING ANIMATION
+
+const typingElement = document.getElementById("typing");
+
+const phrases = [
+    "Aspiring Software Developer",
+    "AI & ML Student",
+    "Web Development Enthusiast",
+    "Technology Explorer"
+];
+
+let phraseIndex = 0;
+let charIndex = 0;
+let deleting = false;
+
+function typeEffect() {
+
+    const currentPhrase = phrases[phraseIndex];
+
+    if (deleting) {
+
+        charIndex--;
+
+    } else {
+
+        charIndex++;
+
+    }
+
+    typingElement.textContent = currentPhrase.substring(0, charIndex);
+
+    let speed = deleting ? 45 : 85;
+
+    if (!deleting && charIndex === currentPhrase.length) {
+
+        deleting = true;
+        speed = 1500;
+
+    } else if (deleting && charIndex === 0) {
+
+        deleting = false;
+
+        phraseIndex = (phraseIndex + 1) % phrases.length;
+
+        speed = 400;
+
+    }
+
+    setTimeout(typeEffect, speed);
+
+}
+
+typeEffect();
+
+
+// 4. SCROLL REVEAL ANIMATION
+
+const observer = new IntersectionObserver((entries) => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+            entry.target.classList.add("show");
+
+            observer.unobserve(entry.target);
+
+        }
+
+    });
+
+}, {
+    threshold: 0.12
+});
+
+document.querySelectorAll(".reveal").forEach(element => {
+
+    observer.observe(element);
+
+});
+
+
+// 5. SKILL BAR ANIMATION
+
+const skillsSection = document.getElementById("skills");
+
+const skillObserver = new IntersectionObserver((entries) => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+            document.querySelectorAll(".skill-progress").forEach(bar => {
+
+                bar.style.width = bar.dataset.width;
+
+            });
+
+            skillObserver.disconnect();
+
+        }
+
+    });
+
+}, {
+    threshold: 0.2
+});
+
+skillObserver.observe(skillsSection);
+
+
+// 6. ACTIVE NAVIGATION LINK
+
+const sections = document.querySelectorAll("section[id]");
+
+window.addEventListener("scroll", () => {
+
+    let current = "";
+
+    sections.forEach(section => {
+
+        const sectionTop = section.offsetTop - 150;
+
+        if (window.scrollY >= sectionTop) {
+
+            current = section.getAttribute("id");
+
+        }
+
+    });
+
+    document.querySelectorAll(".nav-links a").forEach(link => {
+
+        link.classList.remove("active");
+
+        if (link.getAttribute("href") === "#" + current) {
+
+            link.classList.add("active");
+
+        }
+
+    });
+
+});
+
+
+// 7. BACK TO TOP BUTTON
+
+document.getElementById("backTop").addEventListener("click", () => {
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+});
+
+
+// 8. CONTACT FORM VALIDATION
+
+const contactForm = document.getElementById("contactForm");
+
+const formStatus = document.getElementById("form-status");
+
+contactForm.addEventListener("submit", (event) => {
+
+    event.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+
+    const email = document.getElementById("email").value.trim();
+
+    const message = document.getElementById("message").value.trim();
+
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (name.length < 2) {
+
+        formStatus.textContent = "Please enter a valid name.";
+
+        return;
+
+    }
+
+    if (!emailPattern.test(email)) {
+
+        formStatus.textContent = "Please enter a valid email address.";
+
+        return;
+
+    }
+
+    if (message.length < 10) {
+
+        formStatus.textContent = "Message should contain at least 10 characters.";
+
+        return;
+
+    }
+
+    // Opens the visitor's email application.
+    // Replace this placeholder with your actual email address.
+
+    const recipient = "your-email@example.com";
+
+    const subject = encodeURIComponent("Portfolio Contact from " + name);
+
+    const body = encodeURIComponent(
+        "Name: " + name +
+        "\nEmail: " + email +
+        "\n\nMessage:\n" + message
+    );
+
+    formStatus.textContent = "Opening your email application...";
+
+    window.location.href =
+        "mailto:" + recipient +
+        "?subject=" + subject +
+        "&body=" + body;
+
+});
+
+
+// 9. AUTOMATIC COPYRIGHT YEAR
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+</script>
+
+</body>
+</html>
